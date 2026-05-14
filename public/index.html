@@ -1,0 +1,2927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Golden Clicks Studios — Cinematic Wedding Films</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600;1,700&family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0a0e1a;
+    --navy-mid: #0f1628;
+    --navy-light: #141d35;
+    --charcoal: #0d0d0d;
+    --gold: #EEC219;
+    --gold-dim: #c9a614;
+    --marigold: #FE9345;
+    --white: #ffffff;
+    --white-70: rgba(255,255,255,0.7);
+    --white-40: rgba(255,255,255,0.4);
+    --white-15: rgba(255,255,255,0.15);
+    --white-08: rgba(255,255,255,0.08);
+    --gold-15: rgba(238,194,25,0.15);
+    --gold-08: rgba(238,194,25,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+  /* ── UTILITY ── */
+  .label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--marigold);
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .gold { color: var(--gold); }
+  .marigold { color: var(--marigold); }
+
+  .section-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 60px;
+    opacity: 0.5;
+  }
+
+  /* ── FADE IN ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .fade-up.delay-1 { transition-delay: 0.15s; }
+  .fade-up.delay-2 { transition-delay: 0.3s; }
+  .fade-up.delay-3 { transition-delay: 0.45s; }
+  .fade-up.delay-4 { transition-delay: 0.6s; }
+
+  /* ══════════════════════════════════════
+     NAV
+  ══════════════════════════════════════ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 0 48px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.4s ease, backdrop-filter 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(10,14,26,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--white-08);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .nav-logo-icon::before {
+    content: 'GC';
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  /* PLACEHOLDER: Replace .nav-logo-icon with your actual <img> logo tag */
+  .nav-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+  .nav-logo-text span:first-child {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+  .nav-logo-text span:last-child {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: var(--white-40);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--white-70);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy) !important;
+    padding: 10px 22px;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s !important;
+    display: inline-block;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: #f5cc30 !important; transform: translateY(-1px); color: var(--navy) !important; }
+
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--white);
+    transition: all 0.3s;
+  }
+
+  /* ══════════════════════════════════════
+     HERO
+  ══════════════════════════════════════ */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 48px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  /* Deep cinematic gradient — no stock photo dependency */
+  .hero-bg-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(238,194,25,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 70% at 20% 80%, rgba(254,147,69,0.04) 0%, transparent 50%),
+      linear-gradient(135deg, rgba(6,8,16,0.85) 0%, rgba(10,14,26,0.75) 40%, rgba(15,22,40,0.70) 70%, rgba(10,12,24,0.80) 100%);
+    z-index: 1;
+  }
+  .hero-bg-img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero-bg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    z-index: 0;
+  }
+  /* Film grain texture */
+  .hero-bg-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+  /* Decorative golden lines */
+  .hero-bg-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .hero-bg-lines::before {
+    content: '';
+    position: absolute;
+    top: 15%; right: 8%;
+    width: 1px; height: 40%;
+    background: linear-gradient(to bottom, transparent, rgba(238,194,25,0.2), transparent);
+  }
+  .hero-bg-lines::after {
+    content: '';
+    position: absolute;
+    top: 20%; right: 12%;
+    width: 1px; height: 30%;
+    background: linear-gradient(to bottom, transparent, rgba(238,194,25,0.1), transparent);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding-top: 80px;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.3s forwards;
+  }
+  .hero-eyebrow-line {
+    width: 40px; height: 1px;
+    background: var(--marigold);
+  }
+  .hero-eyebrow span {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--marigold);
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 84px);
+    font-weight: 700;
+    line-height: 1.08;
+    color: var(--white);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.5s forwards;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--white-70);
+    max-width: 480px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.7s forwards;
+  }
+  .hero-sub strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.9s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 16px 36px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+  }
+  .btn-primary:hover {
+    background: #f5cc30;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(238,194,25,0.25);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--white-40);
+    color: var(--white);
+    padding: 16px 36px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.3s, color 0.3s, transform 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeInUp 1s ease 1.2s forwards;
+  }
+  .hero-scroll span {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--white-40);
+  }
+  .hero-scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold-dim), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  /* Hero stats */
+  .hero-stats {
+    position: absolute;
+    bottom: 48px; right: 48px;
+    z-index: 2;
+    display: flex;
+    gap: 40px;
+    opacity: 0;
+    animation: fadeInUp 1s ease 1.1s forwards;
+  }
+  .hero-stat {
+    text-align: right;
+  }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white-40);
+    margin-top: 4px;
+    display: block;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* ══════════════════════════════════════
+     TRUST BAR
+  ══════════════════════════════════════ */
+  .trust-bar {
+    border-top: 1px solid var(--white-08);
+    border-bottom: 1px solid var(--white-08);
+    padding: 20px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    background: rgba(255,255,255,0.02);
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .trust-icon {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+  .trust-item span {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--white-40);
+  }
+
+  /* ══════════════════════════════════════
+     PHILOSOPHY
+  ══════════════════════════════════════ */
+  #philosophy {
+    padding: 140px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .philosophy-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(238,194,25,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .philosophy-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .philosophy-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .philosophy-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 700;
+    line-height: 1.0;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .philosophy-headline em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+
+  .philosophy-body {
+    max-width: 620px;
+    margin: 40px auto 0;
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--white-70);
+    text-align: center;
+  }
+  .philosophy-body p + p { margin-top: 20px; }
+
+  .philosophy-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin-top: 80px;
+    border: 1px solid var(--white-08);
+  }
+
+  .pillar {
+    padding: 48px 36px;
+    background: var(--gold-08);
+    position: relative;
+    transition: background 0.4s;
+  }
+  .pillar:hover { background: var(--gold-15); }
+  .pillar + .pillar { border-left: 1px solid var(--white-08); }
+
+  .pillar-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    display: block;
+  }
+  .pillar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .pillar-desc {
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--white-70);
+  }
+  .pillar-line {
+    width: 30px; height: 1px;
+    background: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0.5;
+  }
+
+  /* ══════════════════════════════════════
+     3-DAY PREMIERE
+  ══════════════════════════════════════ */
+  #premiere {
+    padding: 140px 48px;
+    background: var(--navy-mid);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .premiere-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 40% 60% at 0% 50%, rgba(254,147,69,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 100% 50%, rgba(238,194,25,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .premiere-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .premiere-header {
+    max-width: 700px;
+    margin-bottom: 80px;
+  }
+
+  .premiere-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 68px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .premiere-headline em { font-style: italic; color: var(--gold); }
+
+  .premiere-body {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--white-70);
+    max-width: 560px;
+  }
+
+  .premiere-timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 80px;
+    position: relative;
+  }
+  .premiere-timeline::before {
+    content: '';
+    position: absolute;
+    top: 36px; left: calc(16.66% + 20px); right: calc(16.66% + 20px);
+    height: 1px;
+    background: linear-gradient(to right, var(--gold-dim), var(--gold), var(--gold-dim));
+    opacity: 0.3;
+  }
+
+  .timeline-step {
+    padding: 0 24px 48px;
+    position: relative;
+  }
+
+  .timeline-dot {
+    width: 72px; height: 72px;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 32px;
+    background: var(--navy-mid);
+    position: relative;
+    z-index: 1;
+  }
+  .timeline-dot-inner {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .timeline-day {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--marigold);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .timeline-desc {
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--white-70);
+  }
+
+  .premiere-promise {
+    margin-top: 80px;
+    padding: 48px;
+    border: 1px solid var(--gold-15);
+    background: var(--gold-08);
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .premiere-promise-text {
+    flex: 1;
+    min-width: 260px;
+  }
+  .premiere-promise-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .premiere-promise-text h3 em { font-style: italic; color: var(--gold); }
+  .premiere-promise-text p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--white-70);
+  }
+  .premiere-promise-stat {
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .premiere-promise-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .premiere-promise-stat-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--white-40);
+    display: block;
+    margin-top: 8px;
+  }
+
+
+  /* ══════════════════════════════════════
+     PAN INDIA CAROUSEL
+  ══════════════════════════════════════ */
+  #culture {
+    padding: 140px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .culture-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+  .culture-header {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+  .culture-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--white);
+  }
+  .culture-headline em { font-style: italic; color: var(--gold); }
+  .culture-sub {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--white-70);
+    max-width: 580px;
+    margin: 20px auto 0;
+  }
+
+  /* Carousel track */
+  .culture-carousel-wrap {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+  .culture-carousel {
+    display: flex;
+    transition: transform 0.7s cubic-bezier(0.77,0,0.18,1);
+    will-change: transform;
+  }
+  .culture-slide {
+    min-width: 100%;
+    position: relative;
+    height: 580px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .culture-slide-img {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.04);
+    transition: transform 8s ease;
+  }
+  .culture-slide.active .culture-slide-img {
+    transform: scale(1.0);
+  }
+  .culture-slide-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(6,8,16,0.97) 0%,
+      rgba(6,8,16,0.55) 40%,
+      rgba(6,8,16,0.15) 100%
+    );
+  }
+  .culture-slide-content {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 56px 60px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .culture-slide-left {}
+  .culture-slide-region {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--marigold);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .culture-slide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .culture-slide-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--white-70);
+    font-style: italic;
+    max-width: 440px;
+  }
+  .culture-slide-right {
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .culture-slide-count {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: rgba(238,194,25,0.2);
+    line-height: 1;
+    display: block;
+  }
+
+  /* Carousel nav */
+  .culture-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .culture-dots {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .culture-dot {
+    width: 24px; height: 2px;
+    background: var(--white-15);
+    cursor: pointer;
+    transition: background 0.3s, width 0.3s;
+    border: none;
+    padding: 0;
+  }
+  .culture-dot.active {
+    background: var(--gold);
+    width: 40px;
+  }
+  .culture-arrows {
+    display: flex;
+    gap: 12px;
+  }
+  .culture-arrow {
+    width: 48px; height: 48px;
+    border: 1px solid var(--white-15);
+    background: none;
+    color: var(--white-70);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .culture-arrow:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Traditions strip below carousel */
+  .culture-traditions {
+    display: flex;
+    gap: 0;
+    margin-top: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .culture-traditions::-webkit-scrollbar { display: none; }
+  .culture-tradition-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 18px 16px;
+    background: var(--gold-08);
+    border: none;
+    border-right: 1px solid var(--white-08);
+    color: var(--white-40);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+    text-align: center;
+  }
+  .culture-tradition-btn:last-child { border-right: none; }
+  .culture-tradition-btn:hover { background: var(--gold-15); color: var(--white); }
+  .culture-tradition-btn.active { background: var(--gold-15); color: var(--gold); }
+
+  /* ══════════════════════════════════════
+     PORTFOLIO
+  ══════════════════════════════════════ */
+  #portfolio {
+    padding: 140px 48px;
+    background: var(--navy-mid);
+  }
+
+  .portfolio-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .portfolio-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .portfolio-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .portfolio-headline em { font-style: italic; color: var(--gold); }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .portfolio-item {
+    position: relative;
+    aspect-ratio: 9/12;
+    background: var(--navy-light);
+    overflow: hidden;
+    cursor: pointer;
+    /* PLACEHOLDER: Replace background with actual film thumbnail */
+  }
+  .portfolio-item-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .portfolio-item:nth-child(1) .portfolio-item-bg {
+    background: linear-gradient(135deg, #0f0a05, #1a1005, #0f0a02);
+  }
+  .portfolio-item:nth-child(2) .portfolio-item-bg {
+    background: linear-gradient(135deg, #050f14, #08151e, #050d12);
+  }
+  .portfolio-item:nth-child(3) .portfolio-item-bg {
+    background: linear-gradient(135deg, #0f0505, #1a0808, #0f0505);
+  }
+  .portfolio-item:hover .portfolio-item-bg { transform: scale(1.05); }
+
+  .portfolio-item-glow {
+    position: absolute;
+    inset: 0;
+  }
+  .portfolio-item:nth-child(1) .portfolio-item-glow {
+    background: radial-gradient(ellipse at 50% 30%, rgba(254,147,69,0.10) 0%, transparent 60%);
+  }
+  .portfolio-item:nth-child(2) .portfolio-item-glow {
+    background: radial-gradient(ellipse at 50% 30%, rgba(238,194,25,0.08) 0%, transparent 60%);
+  }
+  .portfolio-item:nth-child(3) .portfolio-item-glow {
+    background: radial-gradient(ellipse at 50% 30%, rgba(238,194,25,0.08) 0%, transparent 60%);
+  }
+
+  .portfolio-play {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    width: 60px; height: 60px;
+    border: 1px solid rgba(238,194,25,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    opacity: 0;
+  }
+  .portfolio-play::before {
+    content: '';
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 8px 0 8px 14px;
+    border-color: transparent transparent transparent var(--gold);
+    margin-left: 3px;
+  }
+  .portfolio-item:hover .portfolio-play {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .portfolio-item-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,14,26,0.9) 0%, transparent 60%);
+  }
+
+  .portfolio-item-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 28px;
+  }
+  .portfolio-item-tag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--marigold);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .portfolio-item-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .portfolio-item-sub {
+    font-size: 11px;
+    color: var(--white-40);
+    letter-spacing: 1px;
+  }
+
+  .portfolio-placeholder-note {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 12px;
+    color: var(--white-40);
+    letter-spacing: 1px;
+    font-style: italic;
+    /* PLACEHOLDER: Remove this entire element once real portfolio films are added */
+  }
+
+  /* ══════════════════════════════════════
+     INVESTMENT
+  ══════════════════════════════════════ */
+  #investment {
+    padding: 140px 48px;
+    position: relative;
+  }
+
+  .investment-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(238,194,25,0.03) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .investment-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .investment-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+  .investment-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .investment-headline em { font-style: italic; color: var(--gold); }
+  .investment-sub {
+    font-size: 14px;
+    color: var(--white-70);
+    max-width: 520px;
+    margin: 20px auto 0;
+    line-height: 1.7;
+  }
+
+  .premiere-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--gold-15);
+    background: var(--gold-08);
+    padding: 12px 24px;
+    margin-top: 28px;
+  }
+  .premiere-badge-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .premiere-badge span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .package-card {
+    padding: 56px 48px;
+    background: var(--gold-08);
+    border: 1px solid var(--white-08);
+    position: relative;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .package-card:hover {
+    border-color: var(--gold-15);
+    background: var(--gold-15);
+  }
+  .package-card.featured {
+    border-color: rgba(238,194,25,0.3);
+    background: rgba(238,194,25,0.06);
+  }
+
+  .package-film-type {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--marigold);
+    margin-bottom: 20px;
+    display: block;
+  }
+  .package-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .package-scope {
+    font-size: 12px;
+    color: var(--white-40);
+    letter-spacing: 1px;
+    margin-bottom: 36px;
+  }
+
+  .package-divider {
+    width: 100%; height: 1px;
+    background: var(--white-08);
+    margin-bottom: 36px;
+  }
+
+  .package-features {
+    list-style: none;
+    margin-bottom: 48px;
+  }
+  .package-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 10px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--white-70);
+    border-bottom: 1px solid var(--white-08);
+  }
+  .package-features li:last-child { border-bottom: none; }
+  .package-features li::before {
+    content: '';
+    width: 14px; height: 1px;
+    background: var(--gold);
+    margin-top: 10px;
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+  .package-features li.highlight {
+    color: var(--white);
+    font-weight: 500;
+  }
+  .package-features li.highlight::before { opacity: 1; }
+
+  .package-cta {
+    display: block;
+    text-align: center;
+    padding: 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .package-cta-outline {
+    border: 1px solid var(--white-40);
+    color: var(--white);
+  }
+  .package-cta-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .package-cta-solid {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  .package-cta-solid:hover {
+    background: #f5cc30;
+    box-shadow: 0 8px 30px rgba(238,194,25,0.2);
+  }
+
+  /* ══════════════════════════════════════
+     DIRECTORS
+  ══════════════════════════════════════ */
+  #directors {
+    padding: 140px 48px;
+    background: var(--navy-mid);
+  }
+
+  .directors-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .directors-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+  .directors-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .directors-headline em { font-style: italic; color: var(--gold); }
+
+  .directors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .director-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--navy-light);
+  }
+
+  .director-photo {
+    aspect-ratio: 3/4;
+    position: relative;
+    overflow: hidden;
+    /* PLACEHOLDER: Replace with actual director photo using <img> inside */
+  }
+  .director-photo-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .director-photo-placeholder-circle {
+    width: 80px; height: 80px;
+    border: 1px solid var(--white-15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .director-photo-placeholder-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--white-40);
+  }
+  .director-photo-placeholder-note {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--white-15);
+    text-transform: uppercase;
+  }
+
+  /* Gradient backgrounds per director */
+  .director-card:nth-child(1) .director-photo-placeholder {
+    background: linear-gradient(135deg, #0f0a05, #1a1005, #0f0805);
+  }
+  .director-card:nth-child(2) .director-photo-placeholder {
+    background: linear-gradient(135deg, #060a0f, #0a1018, #060a0d);
+  }
+  .director-card:nth-child(3) .director-photo-placeholder {
+    background: linear-gradient(135deg, #0a0505, #150808, #0a0505);
+  }
+
+  .director-info {
+    padding: 32px 28px;
+    border-top: 1px solid var(--white-08);
+  }
+  .director-role {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--marigold);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .director-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+  .director-bio {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--white-70);
+    /* PLACEHOLDER: Replace with actual director bio */
+  }
+
+  /* ══════════════════════════════════════
+     TESTIMONIALS
+  ══════════════════════════════════════ */
+  #testimonials {
+    padding: 140px 48px;
+  }
+
+  .testimonials-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+  .testimonials-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .testimonials-headline em { font-style: italic; color: var(--gold); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .testimonial-card {
+    padding: 48px 36px;
+    background: var(--gold-08);
+    border: 1px solid var(--white-08);
+    position: relative;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .testimonial-card:hover {
+    background: var(--gold-15);
+    border-color: var(--gold-15);
+  }
+
+  .testimonial-quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: var(--gold);
+    opacity: 0.15;
+    line-height: 0.7;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.75;
+    color: var(--white-70);
+    margin-bottom: 32px;
+    /* PLACEHOLDER: Replace with actual client testimonial */
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .testimonial-author-line {
+    width: 24px; height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+  .testimonial-author-info {}
+  .testimonial-author-name {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    display: block;
+  }
+  .testimonial-author-wedding {
+    font-size: 11px;
+    color: var(--white-40);
+    margin-top: 3px;
+    display: block;
+    /* PLACEHOLDER: Replace with actual wedding details */
+  }
+
+  .testimonial-stars {
+    position: absolute;
+    top: 36px; right: 36px;
+    display: flex;
+    gap: 3px;
+  }
+  .star {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+
+  /* ══════════════════════════════════════
+     FAQ
+  ══════════════════════════════════════ */
+  #faq {
+    padding: 140px 48px;
+    background: var(--navy-mid);
+  }
+
+  .faq-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .faq-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+  .faq-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .faq-headline em { font-style: italic; color: var(--gold); }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .faq-item {
+    border: 1px solid var(--white-08);
+    background: var(--gold-08);
+    overflow: hidden;
+  }
+
+  .faq-question {
+    width: 100%;
+    padding: 24px 32px;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    letter-spacing: 0.3px;
+    transition: color 0.3s;
+  }
+  .faq-question:hover { color: var(--gold); }
+
+  .faq-icon {
+    width: 24px; height: 24px;
+    border: 1px solid var(--white-15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+    color: var(--gold);
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .faq-item.open .faq-icon {
+    transform: rotate(45deg);
+    border-color: var(--gold);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+  }
+  .faq-answer-inner {
+    padding: 0 32px 28px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--white-70);
+  }
+  .faq-item.open .faq-answer { max-height: 400px; }
+
+  /* ══════════════════════════════════════
+     AVAILABILITY / CONTACT
+  ══════════════════════════════════════ */
+  #availability {
+    padding: 140px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .availability-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 70% at 0% 50%, rgba(254,147,69,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 100% 50%, rgba(238,194,25,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .availability-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .availability-left {}
+  .availability-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 60px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .availability-headline em { font-style: italic; color: var(--gold); }
+  .availability-body {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--white-70);
+    margin-bottom: 40px;
+  }
+
+  .availability-promises {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .availability-promises li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--white-70);
+  }
+  .availability-promises li::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+
+  .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #25D366;
+    color: white;
+    padding: 16px 32px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    /* PLACEHOLDER: Replace href with actual WhatsApp number link:
+       https://wa.me/91XXXXXXXXXX?text=Hi%20Golden%20Clicks%20Studios... */
+  }
+  .whatsapp-btn:hover { background: #1db954; transform: translateY(-2px); }
+  .whatsapp-icon {
+    width: 18px; height: 18px;
+    fill: white;
+  }
+
+  /* Form */
+  .availability-form {
+    background: var(--gold-08);
+    border: 1px solid var(--white-08);
+    padding: 48px;
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .form-subtitle {
+    font-size: 12px;
+    color: var(--white-40);
+    letter-spacing: 1px;
+    margin-bottom: 36px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .form-group.full { margin-bottom: 16px; }
+
+  .form-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--white-40);
+  }
+
+  .form-input, .form-select, .form-textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--white-15);
+    color: var(--white);
+    padding: 14px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    transition: border-color 0.3s;
+    outline: none;
+    width: 100%;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--white-40); }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: rgba(238,194,25,0.5);
+  }
+  .form-select { cursor: pointer; }
+  .form-select option { background: var(--navy); color: var(--white); }
+  .form-textarea { resize: vertical; min-height: 90px; }
+
+  .form-submit {
+    width: 100%;
+    padding: 18px;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: #f5cc30; transform: translateY(-1px); }
+
+  /* ══════════════════════════════════════
+     FOOTER
+  ══════════════════════════════════════ */
+  footer {
+    padding: 80px 48px 40px;
+    border-top: 1px solid var(--white-08);
+    background: #070a14;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+
+  .footer-brand {}
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .footer-brand-sub {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--white-40);
+    margin-bottom: 20px;
+    display: block;
+  }
+  .footer-brand-desc {
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--white-40);
+    max-width: 300px;
+  }
+
+  .footer-col-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--white-40);
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-links a {
+    font-size: 13px;
+    color: var(--white-70);
+    text-decoration: none;
+    transition: color 0.3s;
+    letter-spacing: 0.3px;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-contact-item {
+    font-size: 13px;
+    color: var(--white-70);
+    /* PLACEHOLDER: Replace with actual contact info */
+  }
+  .footer-contact-item a {
+    color: var(--white-70);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-contact-item a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--white-08);
+    padding-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-trust-badges {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .footer-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .footer-badge-diamond {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+  .footer-badge span {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white-40);
+  }
+
+  .footer-copyright {
+    font-size: 11px;
+    color: var(--white-40);
+    /* PLACEHOLDER: Update year and company name as needed */
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 16px;
+  }
+  .footer-social a {
+    width: 36px; height: 36px;
+    border: 1px solid var(--white-15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--white-40);
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
+    /* PLACEHOLDER: Replace href with actual social media links */
+  }
+  .footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ══════════════════════════════════════
+     MOBILE NAV MENU
+  ══════════════════════════════════════ */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(10,14,26,0.98);
+    backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu a {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-menu-close {
+    position: absolute;
+    top: 24px; right: 24px;
+    background: none;
+    border: none;
+    color: var(--white-70);
+    font-size: 28px;
+    cursor: pointer;
+    padding: 8px;
+  }
+
+  /* ══════════════════════════════════════
+     RESPONSIVE
+  ══════════════════════════════════════ */
+  @media (max-width: 1024px) {
+    nav { padding: 0 32px; }
+    .nav-links { gap: 24px; }
+    #hero, #philosophy, #premiere, #culture, #portfolio,
+    #investment, #directors, #testimonials, #faq, #availability,
+    footer { padding-left: 32px; padding-right: 32px; }
+    .availability-inner { gap: 48px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+    .philosophy-pillars { grid-template-columns: 1fr; }
+    .pillar + .pillar { border-left: none; border-top: 1px solid var(--white-08); }
+    .premiere-timeline { grid-template-columns: 1fr; }
+    .premiere-timeline::before { display: none; }
+    .culture-slide { height: 460px; }
+    .culture-slide-content { padding: 32px 28px; flex-direction: column; align-items: flex-start; }
+    .culture-slide-right { display: none; }
+    .culture-nav { padding: 0 20px; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .packages-grid { grid-template-columns: 1fr; }
+    .directors-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .availability-inner { grid-template-columns: 1fr; gap: 48px; }
+    .footer-top { grid-template-columns: 1fr; }
+    .hero-stats { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 20px; }
+    #hero, #philosophy, #premiere, #culture, #portfolio,
+    #investment, #directors, #testimonials, #faq, #availability { padding: 100px 20px; }
+    footer { padding: 60px 20px 32px; }
+    .trust-bar { padding: 16px 20px; gap: 24px; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .availability-form { padding: 32px 24px; }
+    .hero-ctas { flex-direction: column; }
+    .btn-primary, .btn-secondary { text-align: center; }
+    .premiere-promise { flex-direction: column; gap: 32px; }
+    .premiere-promise-stat { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ MOBILE MENU ══ -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="toggleMenu()">✕</button>
+  <a href="#philosophy" onclick="toggleMenu()">Philosophy</a>
+  <a href="#portfolio" onclick="toggleMenu()">Portfolio</a>
+  <a href="#investment" onclick="toggleMenu()">Investment</a>
+  <a href="#directors" onclick="toggleMenu()">Directors</a>
+  <a href="#availability" onclick="toggleMenu()">Availability</a>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon"></div>
+    <!-- PLACEHOLDER: Replace nav-logo-icon div with: <img src="your-logo.png" alt="Golden Clicks Studios" style="height:36px"> -->
+    <div class="nav-logo-text">
+      <span>Golden Clicks</span>
+      <span>Studios</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#investment">Investment</a></li>
+    <li><a href="#directors">Directors</a></li>
+    <li><a href="#availability">Availability</a></li>
+  </ul>
+  <a href="#availability" class="nav-cta">Check Availability</a>
+  <div class="nav-hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg">
+    <!-- PLACEHOLDER: Replace this img with your own wedding film still or highlight photo -->
+    <img class="hero-bg-img" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1800&q=85&auto=format&fit=crop" alt="Indian wedding ceremony" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;z-index:0"/>
+    <div class="hero-bg-gradient"></div>
+    <div class="hero-bg-grain"></div>
+    <div class="hero-bg-lines"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>The 3-Day Premiere — Bangalore</span>
+    </div>
+    <h1 class="hero-headline">
+      Relive the Magic
+      <em>Before the Family Leaves.</em>
+    </h1>
+    <p class="hero-sub">
+      Candid 8-minute films. Delivered by Day 3.<br>
+      <strong>No Poses. Just Presence.</strong>
+    </p>
+    <div class="hero-ctas">
+      <a href="#availability" class="btn-primary">Check Availability</a>
+      <a href="#portfolio" class="btn-secondary">Watch Our Films</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">72</span>
+      <span class="hero-stat-label">Hour Delivery</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">8<span style="font-size:18px">min</span></span>
+      <span class="hero-stat-label">Cinematic Film</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══ TRUST BAR ══ -->
+<div class="trust-bar fade-up">
+  <div class="trust-item">
+    <div class="trust-icon"></div>
+    <span>Bangalore Based</span>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon"></div>
+    <span>Shooting Pan-India</span>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon"></div>
+    <span>Strictly Candid</span>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon"></div>
+    <span>Family Premiere Included</span>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon"></div>
+    <!-- PLACEHOLDER: Change to "GST Registered" once registered -->
+    <span>Professional Studio</span>
+  </div>
+</div>
+
+<!-- ══ PHILOSOPHY ══ -->
+<section id="philosophy">
+  <div class="philosophy-bg"></div>
+  <div class="philosophy-inner">
+    <div class="philosophy-header fade-up">
+      <span class="label">The Anti-Pose Philosophy</span>
+      <h2 class="philosophy-headline">
+        We don't direct.
+        <em>We document.</em>
+      </h2>
+      <div class="philosophy-body">
+        <p>No staged smiles. No "look at the camera" choreography. No forced family line-ups in stiff afternoon light.</p>
+        <p>We move through the chaos like an invisible witness — capturing the half-second your grandmother laughs at a joke only she heard, the way your father's hand lingers on your shoulder, the moment the lehenga catches the lamp.</p>
+        <p>The result is a film that feels <em>remembered</em>, not produced. A film your family rewatches every anniversary — not once, then archives.</p>
+      </div>
+    </div>
+    <div class="philosophy-pillars">
+      <div class="pillar fade-up">
+        <span class="pillar-num">01</span>
+        <div class="pillar-line"></div>
+        <div class="pillar-title">Candid Only</div>
+        <p class="pillar-desc">Zero direction. Full presence. We never ask you to pose, look at us, or repeat a moment. If it didn't happen naturally, it doesn't exist in our film.</p>
+      </div>
+      <div class="pillar fade-up delay-1">
+        <span class="pillar-num">02</span>
+        <div class="pillar-line"></div>
+        <div class="pillar-title">Cinematic Cut</div>
+        <p class="pillar-desc">Eight minutes of edited intent. Every shot, every cut, every note of music chosen to honour the specific rhythm of your day — not a generic wedding template.</p>
+      </div>
+      <div class="pillar fade-up delay-2">
+        <span class="pillar-num">03</span>
+        <div class="pillar-line"></div>
+        <div class="pillar-title">Day-3 Premiere</div>
+        <p class="pillar-desc">Watched before the goodbyes. Delivered while the house is still full, the emotions are still raw, and the people who matter most are still in the room.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 3-DAY PREMIERE ══ -->
+<section id="premiere">
+  <div class="premiere-bg"></div>
+  <div style="position:absolute;inset:0;z-index:0">
+    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1800&q=50&auto=format&fit=crop" alt="" style="width:100%;height:100%;object-fit:cover;opacity:0.04"/>
+  </div>
+  <div class="premiere-inner">
+    <div class="premiere-header fade-up">
+      <span class="label">The Revolution</span>
+      <h2 class="premiere-headline">
+        The wedding ends.<br>
+        <em>The film doesn't wait.</em>
+      </h2>
+      <p class="premiere-body">Every other studio will tell you to wait three to six months. We built our entire workflow around one question: what if the film was ready before the family left? The answer changed everything.</p>
+    </div>
+    <div class="premiere-timeline">
+      <div class="timeline-step fade-up">
+        <div class="timeline-dot">
+          <div class="timeline-dot-inner">DAY<br>ONE</div>
+        </div>
+        <span class="timeline-day">Day 1 — The Wedding</span>
+        <div class="timeline-title">We Shoot</div>
+        <p class="timeline-desc">Our crew documents your entire day as invisible witnesses. Every ritual, every laugh, every quiet in-between moment captured in 4K with cinematic precision.</p>
+      </div>
+      <div class="timeline-step fade-up delay-1">
+        <div class="timeline-dot">
+          <div class="timeline-dot-inner">DAY<br>TWO</div>
+        </div>
+        <span class="timeline-day">Day 2 — The Studio</span>
+        <div class="timeline-title">We Edit</div>
+        <p class="timeline-desc">Our DIT workflow begins immediately. Footage is colour-graded, scored, and cut with the same care a feature film receives. No shortcuts. No templates. Just your story.</p>
+      </div>
+      <div class="timeline-step fade-up delay-2">
+        <div class="timeline-dot">
+          <div class="timeline-dot-inner">DAY<br>THREE</div>
+        </div>
+        <span class="timeline-day">Day 3 — The Premiere</span>
+        <div class="timeline-title">You Watch Together</div>
+        <p class="timeline-desc">The film is screened for your family — while everyone is still together, the emotions are still alive, and the house is still full. This is the moment we build everything for.</p>
+      </div>
+    </div>
+    <div class="premiere-promise fade-up">
+      <div class="premiere-promise-text">
+        <h3>Not a memory.<br><em>An experience.</em></h3>
+        <p>Most wedding films become a box you open years later. The Golden Clicks film becomes a fourth event in your wedding week — one that the whole family witnesses together, in real time, before the last farewell.</p>
+      </div>
+      <div class="premiere-promise-stat">
+        <span class="premiere-promise-stat-num">72</span>
+        <span class="premiere-promise-stat-label">Hours. Always.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAN INDIA CAROUSEL ══ -->
+<section id="culture">
+  <div class="culture-inner">
+    <div class="culture-header fade-up">
+      <span class="label">Cultural Heritage</span>
+      <h2 class="culture-headline">
+        Every tradition.
+        <em>Every corner of India.</em>
+      </h2>
+      <p class="culture-sub">From the Sangeet floors of Delhi to the mandapams of Madurai, from Garba nights in Ahmedabad to Shubho Drishti in Kolkata — we arrive fluent in the rhythm of every tradition.</p>
+    </div>
+  </div>
+
+  <!-- Carousel -->
+  <div class="culture-carousel-wrap fade-up">
+    <div class="culture-carousel" id="cultureCarousel">
+
+      <!-- Slide 1: North Indian -->
+      <div class="culture-slide active">
+        <div class="culture-slide-img" style="background-image:url('https://images.unsplash.com/photo-1622547748225-3fc4abd2cca0?w=1800&q=85&auto=format&fit=crop')"></div>
+        <div class="culture-slide-overlay"></div>
+        <div class="culture-slide-content">
+          <div class="culture-slide-left">
+            <span class="culture-slide-region">North India — Punjab · Delhi · Rajasthan · UP</span>
+            <div class="culture-slide-title">The Grand North</div>
+            <p class="culture-slide-desc">Marigold mornings, Mehendi laughter, Baraat fireworks. The dhol that doesn't stop until dawn breaks over the courtyard.</p>
+          </div>
+          <div class="culture-slide-right">
+            <span class="culture-slide-count">01</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: South Indian -->
+      <div class="culture-slide">
+        <div class="culture-slide-img" style="background-image:url('https://images.unsplash.com/photo-1600861195091-690c92f1d2cc?w=1800&q=85&auto=format&fit=crop')"></div>
+        <div class="culture-slide-overlay"></div>
+        <div class="culture-slide-content">
+          <div class="culture-slide-left">
+            <span class="culture-slide-region">South India — Tamil Nadu · Karnataka · Kerala · Andhra</span>
+            <div class="culture-slide-title">Southern Grace</div>
+            <p class="culture-slide-desc">Temple bells, Kanjivaram silks, sunlit mandapam vows. The quiet royalty of ritual done right — unhurried, ancient, beautiful.</p>
+          </div>
+          <div class="culture-slide-right">
+            <span class="culture-slide-count">02</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Gujarati/Marathi -->
+      <div class="culture-slide">
+        <div class="culture-slide-img" style="background-image:url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1800&q=85&auto=format&fit=crop')"></div>
+        <div class="culture-slide-overlay"></div>
+        <div class="culture-slide-content">
+          <div class="culture-slide-left">
+            <span class="culture-slide-region">West India — Gujarat · Maharashtra · Goa</span>
+            <div class="culture-slide-title">Western Celebration</div>
+            <p class="culture-slide-desc">Garba circles that blur into gold, Saptapadi under a canopy of jasmine, the energy of a Marathi wedding that feeds an entire neighbourhood.</p>
+          </div>
+          <div class="culture-slide-right">
+            <span class="culture-slide-count">03</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Bengali/East -->
+      <div class="culture-slide">
+        <div class="culture-slide-img" style="background-image:url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1800&q=85&auto=format&fit=crop')"></div>
+        <div class="culture-slide-overlay"></div>
+        <div class="culture-slide-content">
+          <div class="culture-slide-left">
+            <span class="culture-slide-region">East India — Bengal · Odisha · Assam</span>
+            <div class="culture-slide-title">Eastern Poetry</div>
+            <p class="culture-slide-desc">Shubho Drishti, the exchange of flower garlands, the weight of gold against red silk. Eastern weddings carry a poetry that deserves a filmmaker who listens.</p>
+          </div>
+          <div class="culture-slide-right">
+            <span class="culture-slide-count">04</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Destination -->
+      <div class="culture-slide">
+        <div class="culture-slide-img" style="background-image:url('https://images.unsplash.com/photo-1570979943400-4c68d4b4e44c?w=1800&q=85&auto=format&fit=crop')"></div>
+        <div class="culture-slide-overlay"></div>
+        <div class="culture-slide-content">
+          <div class="culture-slide-left">
+            <span class="culture-slide-region">Destination — Udaipur · Jaipur · Goa · Kerala Backwaters</span>
+            <div class="culture-slide-title">Destination India</div>
+            <p class="culture-slide-desc">Palace courtyards at sunset, backwater ceremonies at golden hour, rooftop vows above a city that never sleeps. We travel wherever the story takes us.</p>
+          </div>
+          <div class="culture-slide-right">
+            <span class="culture-slide-count">05</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /carousel -->
+  </div>
+
+  <!-- Nav -->
+  <div class="culture-nav">
+    <div class="culture-dots" id="cultureDots">
+      <button class="culture-dot active" onclick="goToSlide(0)"></button>
+      <button class="culture-dot" onclick="goToSlide(1)"></button>
+      <button class="culture-dot" onclick="goToSlide(2)"></button>
+      <button class="culture-dot" onclick="goToSlide(3)"></button>
+      <button class="culture-dot" onclick="goToSlide(4)"></button>
+    </div>
+    <div class="culture-arrows">
+      <button class="culture-arrow" onclick="shiftSlide(-1)">&#8592;</button>
+      <button class="culture-arrow" onclick="shiftSlide(1)">&#8594;</button>
+    </div>
+  </div>
+
+  <!-- Tradition tabs -->
+  <div class="culture-traditions" id="cultureTabs">
+    <button class="culture-tradition-btn active" onclick="goToSlide(0)">North India</button>
+    <button class="culture-tradition-btn" onclick="goToSlide(1)">South India</button>
+    <button class="culture-tradition-btn" onclick="goToSlide(2)">West India</button>
+    <button class="culture-tradition-btn" onclick="goToSlide(3)">East India</button>
+    <button class="culture-tradition-btn" onclick="goToSlide(4)">Destination</button>
+  </div>
+</section>
+
+<!-- ══ PORTFOLIO ══ -->
+<section id="portfolio">
+  <div class="portfolio-inner">
+    <div class="portfolio-header fade-up">
+      <div>
+        <span class="label">Our Work</span>
+        <h2 class="portfolio-headline">
+          The
+          <em>Films.</em>
+        </h2>
+      </div>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item fade-up">
+        <div class="portfolio-item-bg" style="background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=85&auto=format&fit=crop');background-size:cover;background-position:center;"></div>
+        <div class="portfolio-item-glow"></div>
+        <div class="portfolio-item-overlay"></div>
+        <div class="portfolio-play"></div>
+        <div class="portfolio-item-info">
+          <span class="portfolio-item-tag">North Indian · Delhi</span>
+          <!-- PLACEHOLDER: Replace tag, title, subtitle and add real film link -->
+          <div class="portfolio-item-title">Arjun & Priya</div>
+          <div class="portfolio-item-sub">Sangeet + Wedding · 2024</div>
+        </div>
+      </div>
+      <div class="portfolio-item fade-up delay-1">
+        <div class="portfolio-item-bg" style="background-image:url('https://images.unsplash.com/photo-1622547748225-3fc4abd2cca0?w=800&q=85&auto=format&fit=crop');background-size:cover;background-position:center top;"></div>
+        <div class="portfolio-item-glow"></div>
+        <div class="portfolio-item-overlay"></div>
+        <div class="portfolio-play"></div>
+        <div class="portfolio-item-info">
+          <span class="portfolio-item-tag">South Indian · Bangalore</span>
+          <!-- PLACEHOLDER: Replace with real film details -->
+          <div class="portfolio-item-title">Karthik & Divya</div>
+          <div class="portfolio-item-sub">Muhurtham · 2024</div>
+        </div>
+      </div>
+      <div class="portfolio-item fade-up delay-2">
+        <div class="portfolio-item-bg" style="background-image:url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800&q=85&auto=format&fit=crop');background-size:cover;background-position:center;"></div>
+        <div class="portfolio-item-glow"></div>
+        <div class="portfolio-item-overlay"></div>
+        <div class="portfolio-play"></div>
+        <div class="portfolio-item-info">
+          <span class="portfolio-item-tag">Destination · Udaipur</span>
+          <!-- PLACEHOLDER: Replace with real film details -->
+          <div class="portfolio-item-title">Rohan & Ananya</div>
+          <div class="portfolio-item-sub">Grand Celebration · 2024</div>
+        </div>
+      </div>
+    </div>
+    <p class="portfolio-placeholder-note">
+      <!-- PLACEHOLDER: Remove this note and replace portfolio items with real film embeds -->
+      Films loading — check back soon. Portfolio updated regularly.
+    </p>
+  </div>
+</section>
+
+<!-- ══ INVESTMENT ══ -->
+<section id="investment">
+  <div class="investment-bg"></div>
+  <div class="investment-inner">
+    <div class="investment-header fade-up">
+      <span class="label">The Investment</span>
+      <h2 class="investment-headline">
+        Two stories.
+        <em>One promise.</em>
+      </h2>
+      <p class="investment-sub">Both packages include the signature Family Premiere — your edited cinematic film, screened for the family before the last farewell. Every single time.</p>
+      <div style="display:flex;justify-content:center">
+        <div class="premiere-badge">
+          <div class="premiere-badge-dot"></div>
+          <span>Family Premiere — Standard in Both Packages</span>
+        </div>
+      </div>
+    </div>
+    <div class="packages-grid">
+      <div class="package-card fade-up">
+        <span class="package-film-type">6-Minute Cinematic Film</span>
+        <div class="package-name">The Weekend<br>Story</div>
+        <div class="package-scope">Single day coverage</div>
+        <div class="package-divider"></div>
+        <ul class="package-features">
+          <li class="highlight">6-minute cinematic aftermovie</li>
+          <li class="highlight">Family Premiere — delivered before guests leave</li>
+          <li>Full candid coverage, zero posing</li>
+          <li>Colour-graded 4K master</li>
+          <li>Licensed cinematic score</li>
+          <li>1–2 short social media reels</li>
+          <li>Digital delivery + private link</li>
+        </ul>
+        <a href="#availability" class="package-cta package-cta-outline">Enquire About This Package</a>
+      </div>
+      <div class="package-card featured fade-up delay-1">
+        <span class="package-film-type">8-Minute Cinematic Film</span>
+        <div class="package-name">The Grand<br>Celebration</div>
+        <div class="package-scope">Multi-day full coverage</div>
+        <div class="package-divider"></div>
+        <ul class="package-features">
+          <li class="highlight">8-minute signature aftermovie</li>
+          <li class="highlight">Family Premiere — delivered before guests leave</li>
+          <li>Full candid coverage across all events</li>
+          <li>Colour-graded 4K master</li>
+          <li>Licensed cinematic score</li>
+          <li>Behind-the-scenes 60-second cut</li>
+          <li>Social media content package</li>
+          <li>Multiple reels for Instagram & YouTube</li>
+          <li>Digital delivery + private link</li>
+        </ul>
+        <a href="#availability" class="package-cta package-cta-solid">Enquire About This Package</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DIRECTORS ══ -->
+<section id="directors">
+  <div class="directors-inner">
+    <div class="directors-header fade-up">
+      <span class="label">Professional Trust</span>
+      <h2 class="directors-headline">
+        Directed by
+        <em>three pairs of eyes.</em>
+      </h2>
+    </div>
+    <div class="directors-grid">
+      <div class="director-card fade-up">
+        <div class="director-photo">
+          <div class="director-photo-placeholder" style="background:linear-gradient(135deg,#0f0a05,#1a1005)">
+            <!-- Camera/filmmaker silhouette background -->
+            <img src="https://images.unsplash.com/photo-1598387993441-a364f854c3e1?w=600&q=80&auto=format&fit=crop" alt="Director" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.25;filter:grayscale(100%)"/>
+            <!-- PLACEHOLDER: Replace above img with: <img src="priyaansh.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;filter:none"> -->
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,14,26,0.9) 0%,rgba(10,14,26,0.4) 100%)"></div>
+            <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px">
+              <div class="director-photo-placeholder-circle">
+                <span class="director-photo-placeholder-initials">P</span>
+              </div>
+              <span class="director-photo-placeholder-note">Photo Coming Soon</span>
+            </div>
+          </div>
+        </div>
+        <div class="director-info">
+          <span class="director-role">Director & Lead Cinematographer</span>
+          <div class="director-name">Priyaansh</div>
+          <p class="director-bio">
+            <!-- PLACEHOLDER: Replace with Priyaansh's actual bio -->
+            The eye that finds the moment before it happens. Priyaansh leads every shoot with an obsessive attention to authentic emotion and a background in cinematic storytelling.
+          </p>
+        </div>
+      </div>
+      <div class="director-card fade-up delay-1">
+        <div class="director-photo">
+          <div class="director-photo-placeholder" style="background:linear-gradient(135deg,#060a0f,#0a1018)">
+            <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&q=80&auto=format&fit=crop" alt="Director" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.25;filter:grayscale(100%)"/>
+            <!-- PLACEHOLDER: Replace above img with Veda's actual photo -->
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,14,26,0.9) 0%,rgba(10,14,26,0.4) 100%)"></div>
+            <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px">
+              <div class="director-photo-placeholder-circle">
+                <span class="director-photo-placeholder-initials">V</span>
+              </div>
+              <span class="director-photo-placeholder-note">Photo Coming Soon</span>
+            </div>
+          </div>
+        </div>
+        <div class="director-info">
+          <span class="director-role">Director & Creative Editor</span>
+          <div class="director-name">Veda</div>
+          <p class="director-bio">
+            <!-- PLACEHOLDER: Replace with Veda's actual bio -->
+            The architect of the final film. Veda's editing sensibility turns raw candid footage into a narrative that feels inevitable — every cut earned, every frame intentional.
+          </p>
+        </div>
+      </div>
+      <div class="director-card fade-up delay-2">
+        <div class="director-photo">
+          <div class="director-photo-placeholder" style="background:linear-gradient(135deg,#0a0505,#150808)">
+            <img src="https://images.unsplash.com/photo-1559827291-72ee739d0d9a?w=600&q=80&auto=format&fit=crop" alt="Director" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.25;filter:grayscale(100%)"/>
+            <!-- PLACEHOLDER: Replace above img with Abhinav's actual photo -->
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,14,26,0.9) 0%,rgba(10,14,26,0.4) 100%)"></div>
+            <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px">
+              <div class="director-photo-placeholder-circle">
+                <span class="director-photo-placeholder-initials">A</span>
+              </div>
+              <span class="director-photo-placeholder-note">Photo Coming Soon</span>
+            </div>
+          </div>
+        </div>
+        <div class="director-info">
+          <span class="director-role">Director & Technical Lead</span>
+          <div class="director-name">Abhinav</div>
+          <p class="director-bio">
+            <!-- PLACEHOLDER: Replace with Abhinav's actual bio -->
+            The technical foundation that makes the 72-hour workflow possible. Abhinav's DIT expertise and colour grading craft are what give every Golden Clicks film its signature cinematic quality.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section id="testimonials" style="position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;z-index:0">
+    <img src="https://images.unsplash.com/photo-1600861195091-690c92f1d2cc?w=1800&q=60&auto=format&fit=crop" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;opacity:0.06"/>
+  </div>
+  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,var(--navy) 0%,rgba(10,14,26,0.96) 100%);z-index:0"></div>
+  <div class="testimonials-inner" style="position:relative;z-index:1">
+    <div class="testimonials-header fade-up">
+      <span class="label">What Families Say</span>
+      <h2 class="testimonials-headline">
+        Heard at the
+        <em>Premiere.</em>
+      </h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-up">
+        <div class="testimonial-stars">
+          <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+        </div>
+        <span class="testimonial-quote-mark">"</span>
+        <p class="testimonial-text">
+          <!-- PLACEHOLDER: Replace with actual client testimonial -->
+          When they screened the film on Day 3, my mother-in-law was in tears within the first minute. We'd forgotten moments that had already happened. Watching it together, while everyone was still home — that was its own celebration.
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-author-line"></div>
+          <div class="testimonial-author-info">
+            <span class="testimonial-author-name">Aanya & Rohan</span>
+            <!-- PLACEHOLDER: Replace with actual client wedding details -->
+            <span class="testimonial-author-wedding">Grand Celebration · Delhi, 2024</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up delay-1">
+        <div class="testimonial-stars">
+          <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+        </div>
+        <span class="testimonial-quote-mark">"</span>
+        <p class="testimonial-text">
+          <!-- PLACEHOLDER: Replace with actual client testimonial -->
+          I was nervous about having a videographer follow us around all day. I barely noticed them. And yet the film caught everything — things I didn't even know were happening around me. That's the magic.
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-author-line"></div>
+          <div class="testimonial-author-info">
+            <span class="testimonial-author-name">Divya & Karthik</span>
+            <!-- PLACEHOLDER: Replace with actual client wedding details -->
+            <span class="testimonial-author-wedding">Weekend Story · Bangalore, 2024</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up delay-2">
+        <div class="testimonial-stars">
+          <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+        </div>
+        <span class="testimonial-quote-mark">"</span>
+        <p class="testimonial-text">
+          <!-- PLACEHOLDER: Replace with actual client testimonial -->
+          Every other videographer I spoke to wanted to plan poses and "couple shots." Golden Clicks said no. That alone told me everything I needed to know about how they work.
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-author-line"></div>
+          <div class="testimonial-author-info">
+            <span class="testimonial-author-name">Meera & Vikram</span>
+            <!-- PLACEHOLDER: Replace with actual client wedding details -->
+            <span class="testimonial-author-wedding">Grand Celebration · Mumbai, 2024</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section id="faq">
+  <div class="faq-inner">
+    <div class="faq-header fade-up">
+      <span class="label">Questions</span>
+      <h2 class="faq-headline">
+        Before you
+        <em>ask.</em>
+      </h2>
+    </div>
+    <div class="faq-list fade-up">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How does the 72-hour delivery actually work?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Our team begins the DIT (Digital Imaging Technician) process the same evening as the shoot. Footage is backed up, sorted, and colour-graded overnight. Editing begins on Day 2. By Day 3, the film is ready for the Family Premiere. This workflow is designed and rehearsed — it is not a rushed product. The 72-hour delivery is our standard, not our exception.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Do you travel outside Bangalore?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes — we are headquartered in Bangalore but shoot across India. North Indian weddings, South Indian ceremonies, destination weddings, intimate home celebrations — our cultural fluency travels with us. Travel and accommodation for out-of-city weddings is discussed during the inquiry process.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Why don't you show us pricing directly?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Every wedding is different — the number of events, the city, the travel involved, any specific coverage requests. We prefer to have a brief conversation, understand your day properly, and then present a proposal that is tailored to you. Our two packages are the foundation, but the details matter. Reach out and we'll respond within 24 hours with a custom proposal and a sample film.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What exactly is the Family Premiere?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">The Family Premiere is the screening of your completed cinematic film — delivered by Day 3 of your wedding, while your family and loved ones are still gathered. We coordinate with you on how and where you'd like to screen it. Many families set up a projector or large TV and watch it together as an event in itself. It is the fourth celebration of your wedding week.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Will there really be no posing at all?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Correct. This is not a marketing phrase — it is a firm operational rule. We do not ask you to look at us, repeat a moment, or arrange yourselves for a shot. Our role is to observe. If a moment is beautiful, we are already there. If you are genuinely laughing, we are already recording. The film you receive will contain nothing that didn't happen naturally.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do we confirm a booking?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Fill in the availability form below or reach out via WhatsApp. We'll respond within 24 hours with a tailored proposal and a sample film for you to review. Once you're ready to proceed, a retainer amount confirms your date. We take only a limited number of weddings per season to ensure every film gets our full attention.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Can we get the raw footage as well?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Raw footage availability can be discussed during the inquiry process. We will be straightforward about what is possible and what it involves. Our primary deliverable is always the finished cinematic film — that is where all our craft goes. But we understand families sometimes want the unedited material as well, and we'll work with you on this.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AVAILABILITY ══ -->
+<section id="availability">
+  <div class="availability-bg"></div>
+  <div style="position:absolute;inset:0;z-index:0">
+    <img src="https://images.unsplash.com/photo-1570979943400-4c68d4b4e44c?w=1800&q=50&auto=format&fit=crop" alt="" style="width:100%;height:100%;object-fit:cover;opacity:0.05"/>
+  </div>
+  <div class="availability-inner">
+    <div class="availability-left fade-up">
+      <span class="label">Reserve the Date</span>
+      <h2 class="availability-headline">
+        Tell us your
+        <em>date.</em>
+      </h2>
+      <p class="availability-body">We take only a handful of weddings each season — every film deserves our complete attention. Share your event window and city. We'll respond within 24 hours with a tailored proposal and a sample film.</p>
+      <ul class="availability-promises">
+        <li>Pan-India coverage from Bangalore</li>
+        <li>Family Premiere included as standard</li>
+        <li>Response within 24 hours</li>
+        <li>Sample film shared on enquiry</li>
+      </ul>
+      <!-- PLACEHOLDER: Replace href with your actual WhatsApp number
+           Format: https://wa.me/91XXXXXXXXXX?text=Hi%20Golden%20Clicks%20Studios%2C%20I%27d%20like%20to%20enquire%20about%20availability -->
+      <a href="https://wa.me/918269372565" class="whatsapp-btn" target="_blank">
+        <svg class="whatsapp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+    <div class="availability-form fade-up delay-1">
+      <div class="form-title">Check Availability</div>
+      <div class="form-subtitle">We respond within 24 hours · All enquiries are personal</div>
+      <!-- PLACEHOLDER: This form submits to WhatsApp via the button below.
+           To also capture to Google Forms, replace the form action or add a Google Forms embed.
+           Instructions: Create a Google Form at forms.google.com, get the prefilled URL,
+           and set the form action to that URL. -->
+      <form id="inquiryForm" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input type="text" class="form-input" id="formName" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone *</label>
+            <input type="tel" class="form-input" id="formPhone" placeholder="+91 XXXXX XXXXX" required>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Email *</label>
+          <input type="email" class="form-input" id="formEmail" placeholder="your@email.com" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Event Date *</label>
+            <input type="date" class="form-input" id="formDate" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">City *</label>
+            <input type="text" class="form-input" id="formCity" placeholder="Delhi, Chennai..." required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Wedding Style</label>
+            <select class="form-select form-input" id="formStyle">
+              <option value="">Select style</option>
+              <option>North Indian</option>
+              <option>South Indian</option>
+              <option>Mixed / Destination</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Package Interest</label>
+            <select class="form-select form-input" id="formPackage">
+              <option value="">Optional</option>
+              <option>The Weekend Story</option>
+              <option>The Grand Celebration</option>
+              <option>Not Sure Yet</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">A Note (Optional)</label>
+          <textarea class="form-textarea form-input" id="formNote" placeholder="Tell us about your wedding, family traditions, or anything we should know..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Enquiry via WhatsApp & Email</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-brand-name">Golden Clicks Studios</div>
+      <span class="footer-brand-sub">Cinematic Wedding Films</span>
+      <p class="footer-brand-desc">High-end cinematic wedding aftermovies. Delivered before the family leaves. Headquartered in Bangalore — shooting all of India.</p>
+      <div class="footer-social" style="margin-top:24px">
+        <!-- PLACEHOLDER: Replace # with actual social media profile links -->
+        <a href="#" target="_blank" title="Instagram">IG</a>
+        <a href="#" target="_blank" title="YouTube">YT</a>
+        <a href="#" target="_blank" title="WhatsApp">WA</a>
+      </div>
+    </div>
+    <div>
+      <span class="footer-col-title">Navigate</span>
+      <ul class="footer-links">
+        <li><a href="#philosophy">Our Philosophy</a></li>
+        <li><a href="#premiere">The 3-Day Premiere</a></li>
+        <li><a href="#culture">Pan-India Coverage</a></li>
+        <li><a href="#portfolio">Our Films</a></li>
+        <li><a href="#investment">Packages</a></li>
+        <li><a href="#directors">The Directors</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="footer-col-title">Get in Touch</span>
+      <div class="footer-contact-items">
+        <!-- PLACEHOLDER: Replace all contact details below with actual information -->
+        <div class="footer-contact-item">
+          <a href="mailto:goldenclicksstudios@gmail.com">goldenclicksstudios@gmail.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <a href="https://wa.me/918269372565">+91 82693 72565</a>
+        </div>
+        <div class="footer-contact-item" style="color:var(--white-40);font-size:12px;margin-top:8px">
+          Bangalore, Karnataka<br>Shooting Pan-India
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-trust-badges">
+      <div class="footer-badge">
+        <div class="footer-badge-diamond"></div>
+        <span>Bangalore Based</span>
+      </div>
+      <div class="footer-badge">
+        <div class="footer-badge-diamond"></div>
+        <span>Shooting Pan-India</span>
+      </div>
+      <div class="footer-badge">
+        <div class="footer-badge-diamond"></div>
+        <!-- PLACEHOLDER: Change to "GST Registered" once registered -->
+        <span>Professional Studio</span>
+      </div>
+      <div class="footer-badge">
+        <div class="footer-badge-diamond"></div>
+        <!-- PLACEHOLDER: Change to "MSME Certified" once certified -->
+        <span>All Weddings Welcome</span>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      <!-- PLACEHOLDER: Update year annually -->
+      © 2025 Golden Clicks Studios. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── NAV SCROLL ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── MOBILE MENU ──
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // ── SCROLL ANIMATIONS ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── FAQ ──
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ── FORM SUBMIT TO WHATSAPP + EMAIL ──
+  function submitForm(e) {
+    e.preventDefault();
+    const name = document.getElementById('formName').value;
+    const phone = document.getElementById('formPhone').value;
+    const email = document.getElementById('formEmail').value;
+    const date = document.getElementById('formDate').value;
+    const city = document.getElementById('formCity').value;
+    const style = document.getElementById('formStyle').value;
+    const pkg = document.getElementById('formPackage').value;
+    const note = document.getElementById('formNote').value;
+
+    // ── WhatsApp ──
+    const waMsg = `Hi Golden Clicks Studios! 🎬
+
+I'd like to enquire about availability.
+
+*Name:* ${name}
+*Phone:* ${phone}
+*Email:* ${email}
+*Event Date:* ${date}
+*City:* ${city}
+*Wedding Style:* ${style || 'Not specified'}
+*Package Interest:* ${pkg || 'Not specified'}
+${note ? `*Note:* ${note}` : ''}
+
+Looking forward to hearing from you!`;
+
+    const waUrl = `https://wa.me/918269372565?text=${encodeURIComponent(waMsg)}`;
+    window.open(waUrl, '_blank');
+
+    // ── Email ──
+    const emailSubject = `Wedding Film Enquiry — ${name} | ${date ? new Date(date).toLocaleDateString('en-IN', {day:'numeric',month:'long',year:'numeric'}) : 'Date TBD'} | ${city}`;
+    const emailBody = `Hi Golden Clicks Studios,
+
+I'd like to enquire about availability for my wedding.
+
+Name: ${name}
+Phone: ${phone}
+Email: ${email}
+Event Date: ${date || 'Not specified'}
+City: ${city}
+Wedding Style: ${style || 'Not specified'}
+Package Interest: ${pkg || 'Not specified'}
+${note ? `Additional Note:\n${note}` : ''}
+
+Looking forward to hearing from you!
+
+Best regards,
+${name}`;
+
+    const mailUrl = `mailto:goldenclicksstudios@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+    setTimeout(() => { window.location.href = mailUrl; }, 800);
+  }
+
+  // ── CULTURE CAROUSEL ──
+  let currentSlide = 0;
+  const totalSlides = 5;
+  let autoplayTimer;
+
+  function goToSlide(index) {
+    const carousel = document.getElementById('cultureCarousel');
+    const slides = carousel.querySelectorAll('.culture-slide');
+    const dots = document.querySelectorAll('.culture-dot');
+    const tabs = document.querySelectorAll('.culture-tradition-btn');
+
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (index + totalSlides) % totalSlides;
+    slides[currentSlide].classList.add('active');
+
+    carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+    dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    tabs.forEach((t, i) => t.classList.toggle('active', i === currentSlide));
+
+    resetAutoplay();
+  }
+
+  function shiftSlide(dir) { goToSlide(currentSlide + dir); }
+
+  function resetAutoplay() {
+    clearInterval(autoplayTimer);
+    autoplayTimer = setInterval(() => goToSlide(currentSlide + 1), 5000);
+  }
+
+  // Start autoplay
+  autoplayTimer = setInterval(() => goToSlide(currentSlide + 1), 5000);
+
+  // Swipe support
+  let touchStartX = 0;
+  const carouselEl = document.getElementById('cultureCarousel');
+  if (carouselEl) {
+    carouselEl.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+    carouselEl.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) shiftSlide(diff > 0 ? 1 : -1);
+    });
+  }
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}`
+        ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
